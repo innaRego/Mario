@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Mario Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="hud">
+            <div class="score-display">Score: <span id="score">0</span></div>
+            <div class="lives-display">Lives: <span id="lives">3</span></div>
+            <div class="level-display">Level: <span id="level">1</span></div>
+        </div>
+
+        <div class="status-panel">
+            <div class="records-panel">
+                Best score: <span id="best-score">0</span><br>
+                Fastest: <span id="best-time">0.0s</span>
+            </div>
+            <button id="mute-button" class="sound-button" title="Mute / unmute">🔊</button>
+        </div>
+
+        <div class="achievements-panel">
+            <div class="achievement locked" id="achievement-all-coins">Собрать все монеты</div>
+            <div class="achievement locked" id="achievement-no-deaths">Пройти без смертей</div>
+            <div class="achievement locked" id="achievement-all-enemies">Уничтожить всех врагов</div>
+            <div class="achievement locked" id="achievement-1000">Набрать 1000 очков</div>
+        </div>
+
+        <div id="game-canvas">
+            <!-- Background decorations -->
+            <div class="sun"></div>
+            
+            <!-- Birds -->
+            <div class="bird bird-1"></div>
+            <div class="bird bird-2"></div>
+            <div class="bird bird-3"></div>
+            
+            <!-- Clouds -->
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+            <div class="cloud cloud-4"></div>
+            
+            <!-- Trees -->
+            <div class="tree tree-1"></div>
+            <div class="tree tree-2"></div>
+            <div class="tree tree-3"></div>
+            
+            <!-- Flowers -->
+            <div class="flower flower-1"></div>
+            <div class="flower flower-2"></div>
+            <div class="flower flower-3"></div>
+            <div class="flower flower-4"></div>
+            <div class="flower flower-5"></div>
+            <div class="flower flower-6"></div>
+            <div class="flower flower-7"></div>
+            <div class="flower flower-8"></div>
+            
+            <!-- Grass decoration -->
+            <div class="grass-patch grass-1"></div>
+            <div class="grass-patch grass-2"></div>
+            <div class="grass-patch grass-3"></div>
+            <div class="grass-patch grass-4"></div>
+
+            <div id="mario" class="mario">
+                <img src="Mario.svg" alt="Mario">
+            </div>
+
+            <!-- Platforms -->
+            <div class="platform ground"></div>
+
+            <!-- Pipe sections -->
+            <div class="pipe pipe-1"></div>
+            <div class="pipe pipe-2"></div>
+
+            <!-- Moving platforms -->
+            <div class="platform moving-platform platform-1"></div>
+            <div class="platform moving-platform platform-2"></div>
+            <div class="platform moving-platform platform-3"></div>
+            <div class="platform moving-platform platform-4"></div>
+
+            <!-- Coins -->
+            <div class="coin coin-1" data-index="0"></div>
+            <div class="coin coin-2" data-index="1"></div>
+            <div class="coin coin-3" data-index="2"></div>
+            <div class="coin coin-4" data-index="3"></div>
+            <div class="coin coin-5" data-index="4"></div>
+
+            <!-- Enemies (Goombas) -->
+            <div class="enemy goomba goomba-1"></div>
+            <div class="enemy goomba goomba-2"></div>
+            <div class="enemy flyer flyer-1"></div>
+            <div class="spike spike-1"></div>
+            <div class="spike spike-2"></div>
+            <div class="spike spike-3"></div>
+        </div>
+
+        <div id="game-menu" class="game-menu">
+            <div class="menu-content">
+                <h1>Super Mario</h1>
+                <div class="menu-text">Press SPACE to start</div>
+                <div class="menu-text">← → to move</div>
+                <div class="menu-text">SPACE to jump</div>
+                <div class="menu-text">K to shoot</div>
+            </div>
+        </div>
+
+        <div id="game-over-menu" class="game-menu hidden">
+            <div class="menu-content">
+                <h1 id="game-over-title">Game Over</h1>
+                <div class="menu-text" id="final-score">Score: 0</div>
+                <div class="menu-text">Press SPACE to restart</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
